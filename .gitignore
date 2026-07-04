@@ -1,0 +1,24 @@
+# Claude Code — herramientas locales, no versionar
+.claude/skills/
+
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Entornos
+.env
+.env.local
+.env.*.local
+
+# Build
+.next/
+dist/
+build/
+
+# Editor / SO
+.vscode/
+.DS_Store
+Thumbs.db
