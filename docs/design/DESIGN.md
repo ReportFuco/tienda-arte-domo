@@ -35,7 +35,7 @@ cóndor y los tintes naturales pasan de ser "todo el fondo" a ser el **acento**
 que distingue a Art Domo en un layout blanco y disciplinado.
 
 - **Fondo:** blanco/casi blanco, no el crema de lana cruda como base de página.
-- **Un solo acento de marca visible por pantalla:** `brand/naranjo` (§3.2). Los
+- **Un solo acento de marca visible por pantalla:** `brand/tierra` (§3.2). Los
   tintes andinos (`cochinilla`, `añil`, `paja`, `musgo`) quedan como **motivo
   cultural puntual** en el ícono/isotipo, no como color funcional de UI.
 - **Menos copy, más imagen/producto:** eyebrow corto + titular corto + un CTA.
@@ -43,6 +43,28 @@ que distingue a Art Domo en un layout blanco y disciplinado.
   página "Nosotras" aparte.
 - **Tipografía con más peso y tamaño** (`Exaggerated Minimalism`): titulares
   grandes, alto contraste, mucho aire alrededor.
+
+### 1.2 Firma de marca: taller editorial
+
+La experiencia mezcla la claridad de una tienda con la intimidad de entrar al
+taller. La regla es **producto primero, oficio siempre visible**: una fotografía
+editorial real y táctil abre la página; una franja breve de compromisos explica
+por qué la pieza importa antes de mostrar el catálogo.
+
+- **Hero:** es la única franja café cuero y deja ver la sección siguiente en
+  desktop. Titular de máximo dos líneas, foto circular del taller y un único
+  CTA. Un trazo de rama en `tierra-claro` funciona como detalle de oficio, sin
+  competir con la foto.
+- **Franja de confianza:** inmediatamente bajo el hero: tres pruebas cortas
+  con icono lineal — *Hecho a mano*, *Materiales nobles*, *Envíos a todo Chile*.
+  Es información de servicio, no una segunda zona de venta.
+- **Redes sociales:** Instagram y Facebook viven como iconos pequeños en el
+  extremo derecho del header, separados visualmente de las utilidades. Son
+  enlaces externos con `aria-label`; en móvil pasan al menú o footer para no
+  saturar la barra.
+- **Motivo ornamental:** un detalle de líneas orgánicas o del cóndor puede
+  acompañar fotografía y hero a baja opacidad; nunca reemplaza la navegación,
+  ni invade tarjetas de producto.
 
 ---
 
@@ -57,7 +79,7 @@ la palabra "Diseño" en cursiva. Monocromo negro sobre fondo claro.
 
 ### Reglas de uso
 - **Versiones:** negativo (negro sobre claro) y positivo invertido (claro sobre
-  negro/naranjo). Preparar una versión **solo-ícono** (el ave) para favicon,
+  negro/tierra). Preparar una versión **solo-ícono** (el ave) para favicon,
   avatar y espacios pequeños.
 - **Área de resguardo:** dejar alrededor del logo un margen mínimo igual a la altura
   de la letra "A" de "Art".
@@ -74,17 +96,18 @@ la palabra "Diseño" en cursiva. Monocromo negro sobre fondo claro.
 
 ## 3. Color
 
-**Segunda iteración (post-mock v1):** se simplifica a un sistema de **tres
-colores principales — blanco, negro y naranjo** — más disciplinado que la
-paleta de tintes andinos multi-hue de la v1. Motivo: en pantallas grandes (cards
-de producto, fondos completos) varios tintes tierra a la vez se leían "café"/
-turbios, especialmente en modo oscuro. Un solo acento vivo sobre blanco/negro
-da más contraste, más energía de tienda y es más fácil de mantener consistente.
+**Tercera iteración (post-mock v2):** el acento funcional pasa de un naranjo
+saturado a un **café/terracota terroso**, con **musgo** como segundo acento
+estrictamente decorativo. Motivo: el naranjo leía "genérico shop", no
+"artesanía andina hecha a mano"; el café/terracota conecta con la tierra, los
+tintes naturales y la lana cruda sin caer en los tonos turbios que motivaron
+el abandono de la paleta multi-hue de la v1. El blanco se mantiene como fondo
+dominante — eso no cambia.
 
-Los tintes andinos (cochinilla, añil, paja, musgo) **no se descartan**: bajan de
-rango a **motivo cultural opcional** — solo en el ícono/isotipo pequeño o en
-piezas de marca puntuales (ver §7), nunca en botones, precios, badges ni fondos
-de card. La paleta funcional de la UI es blanco/negro/naranjo.
+La paleta funcional de la UI es **blanco / negro / tierra**, con **musgo**
+reservado a usos decorativos puntuales (marcos de fotografía, motivos
+gráficos) — nunca en botones, precios ni badges, para no romper la regla de
+un único acento funcional por pantalla (`color-not-only`).
 
 Todos los pares texto/fondo cumplen **WCAG AA (4.5:1)** para texto normal; los
 usos decorativos se marcan como tales.
@@ -95,33 +118,46 @@ usos decorativos se marcan como tales.
 |-------|-----|-----|
 | `neutral/negro` | `#111110` | Texto principal, titulares (negro neutro, no marrón) |
 | `neutral/gris-oscuro` | `#4A4A47` | Texto secundario |
-| `neutral/gris` | `#87857F` | Texto atenuado, placeholders |
+| `neutral/gris` | `#87857F` | **Decorativo/iconografía grande only** — sobre blanco da ~3.7:1, **no** cumple AA para texto (ver `neutral/gris-texto`) |
+| `neutral/gris-texto` | `#6B6B66` | Texto atenuado, placeholders — reemplaza a `neutral/gris` en cualquier uso textual (~5.35:1 sobre blanco) |
 | `neutral/borde` | `#E6E6E1` | Bordes, separadores, líneas de grilla |
 | `neutral/blanco` | `#FFFFFF` | **Fondo principal** de página |
 | `neutral/superficie` | `#F6F6F3` | Superficies alternas sutiles (cards, franjas) — neutro, no tostado |
+| `neutral/superficie-fuerte` | `#ECECE7` | Hover de superficies (íconos, botones), un paso más marcado que `superficie` |
 
-### 3.2 Color de marca (naranjo — único acento funcional)
+### 3.2 Color de marca (tierra — único acento funcional)
 
 | Token | Hex | Uso |
 |-------|-----|-----|
-| `brand/naranjo` | `#EA580C` | **Único acento de marca**: fondo de CTA primario, precios destacados, indicadores activos |
-| `brand/naranjo-oscuro` | `#C2410C` | Texto/link sobre blanco (mejor contraste que el naranjo puro), hover del botón primario |
-| `brand/naranjo-claro` | `#FF7A3D` | Variante para modo oscuro (más luminosa sobre fondo negro) |
+| `brand/tierra` | `#9A3412` | **Único acento funcional**: fondo de CTA primario, precios destacados, indicadores activos, texto de marca sobre blanco (ya cumple AA por sí solo, ~7.3:1) |
+| `brand/tierra-oscuro` | `#7C2D12` | Hover del botón primario |
+| `brand/tierra-claro` | `#E2946B` | Variante para modo oscuro (más luminosa sobre fondo negro, ~8:1) |
 
-> Regla shop-first: **un solo color vivo por pantalla.** El naranjo es el único
-> que puede llenar un fondo (botón, chip activo); todo lo demás es blanco,
+> Regla shop-first: **un solo color vivo funcional por pantalla.** El tierra es
+> el único que puede llenar un fondo (botón, CTA); todo lo demás es blanco,
 > negro o grises. Si se necesita distinguir "hecho a mano" vs. "traído para ti",
 > se hace con **texto/ícono**, no con un segundo color (`color-not-only`).
 
+### 3.2b Acento decorativo (musgo — solo ornamental)
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `accent/musgo` | `#5C6B47` | **Decorativo únicamente**: marcos de fotografía de identidad (anillo secundario junto a `tierra`), motivos gráficos puntuales |
+| `accent/musgo-claro` | `#8FA37A` | Variante para modo oscuro |
+
+> El musgo aporta la nota "natural" (lana, plantas del taller) sin competir con
+> el tierra como color funcional. No se usa en botones, precios, badges de
+> estado ni chips — solo en composiciones fotográficas/gráficas (ver §7).
+
 ### 3.3 Colores semánticos (estado)
 
-Deliberadamente en otras familias de matiz para no confundirse con el naranjo
+Deliberadamente en otras familias de matiz para no confundirse con el tierra
 de marca:
 
 | Token | Hex | Uso |
 |-------|-----|-----|
 | `state/success` | `#15803D` | Confirmaciones (pago ok, pedido enviado) |
-| `state/warning` | `#A16207` | Avisos, **stock bajo** en el admin (ámbar, no naranjo de marca) |
+| `state/warning` | `#A16207` | Avisos, **stock bajo** en el admin (ámbar, no tierra de marca) |
 | `state/error` | `#B91C1C` | Errores, acciones destructivas |
 | `state/info` | `#1D4ED8` | Información neutra |
 
@@ -130,10 +166,10 @@ de marca:
 
 ### 3.4 Modo oscuro
 
-**No invertir** colores; usar negro/blanco reales, no tonos tierra:
+**No invertir** colores; usar negro/blanco reales, no tonos apagados:
 - Fondo: `#0B0B0A` (negro neutro) · Superficie: `#181816` · Superficie fuerte: `#221F1B`.
 - Texto: `#F5F4F1` · Texto atenuado: `#A6A49D` · Borde: `#2B2A27`.
-- Primario: `brand/naranjo-claro` (`#FF7A3D`), más luminoso para mantener
+- Primario: `brand/tierra-claro` (`#E2946B`), más luminoso para mantener
   contraste sobre negro.
 - Verificar contraste de forma independiente del modo claro — el bug de la v1
   fue justo no revisar cómo se veían los tintes tierra sobre fondo oscuro.
@@ -146,11 +182,12 @@ Los componentes usan **roles**, no hex directos:
 --color-bg            → neutral/blanco
 --color-surface       → neutral/superficie
 --color-text          → neutral/negro
---color-text-muted    → neutral/gris
---color-primary       → brand/naranjo
---color-primary-hover → brand/naranjo-oscuro
---color-on-primary    → neutral/blanco   (texto sobre botón naranjo)
+--color-text-muted    → neutral/gris-texto
+--color-primary       → brand/tierra
+--color-primary-hover → brand/tierra-oscuro
+--color-on-primary    → neutral/blanco   (texto sobre botón tierra)
 --color-border        → neutral/borde
+--color-accent-deco   → accent/musgo    (solo composiciones fotográficas/gráficas)
 ```
 
 ---
@@ -206,7 +243,7 @@ tabulares** para que no "bailen" en listas y carrito.
 ## 6. Componentes (principios)
 
 - **Botones:**
-  - *Primario* → fondo `naranjo`, texto `blanco`, hover `naranjo-oscuro`.
+  - *Primario* → fondo `tierra`, texto `blanco`, hover `tierra-oscuro`.
   - *Secundario* → contorno `negro` sobre fondo blanco (negro sobre blanco, sin
     un segundo color de marca).
   - *Terciario/texto* → sin fondo, subrayado en hover.
@@ -220,7 +257,7 @@ tabulares** para que no "bailen" en listas y carrito.
   indica con **texto/ícono pequeño**, no con un punto de color. Sin sombra por
   defecto; solo al hacer hover (`shadow-md` + elevación sutil).
 - **Chips de filtro:** píldora con borde `borde`, texto `gris-oscuro`; el chip
-  activo invierte a fondo `negro` + texto `blanco` (no naranjo — el naranjo se
+  activo invierte a fondo `negro` + texto `blanco` (no tierra — el tierra se
   reserva para la acción de compra, no para el estado de filtro).
 - **Formularios:** label visible siempre (no solo placeholder), validación en
   `blur` con Zod, error **debajo** del campo con ícono + texto, teclado semántico
@@ -236,9 +273,19 @@ tabulares** para que no "bailen" en listas y carrito.
   inspiradas en el ave pueden usarse como **separadores, bordes o texturas de
   fondo sutiles** (baja opacidad, decorativos). No competir con el contenido.
 - **Patrones andinos:** usar con mesura y respeto; como acento, no como relleno.
-- **Fotografía de producto:** luz natural cálida, fondos de materiales reales
-  (madera, lino, lana), macros de textura del fieltro, manos trabajando. Coherente,
-  no de stock genérico. Optimizada (WebP/AVIF) con `alt` descriptivo.
+- **Fotografía real del taller (identidad, no catálogo):** las fotos de
+  Mónica en su taller/estante (luz cálida, materiales reales, piezas en
+  contexto) se usan para **transmitir marca** — hero, franjas editoriales,
+  "Nosotras" — enmarcadas con el motivo de círculos concéntricos (anillo
+  `tierra` + `musgo`, ver §3.2b). **No se usan como foto de un producto
+  específico con precio**: mezclar una foto de ambiente con un precio implica
+  que ese es el producto exacto en venta, lo cual es engañoso si no lo es.
+- **Fotografía de producto (catálogo):** foto del ítem individual tal como se
+  vende, no de ambiente. Luz natural cálida, fondos de materiales reales
+  (madera, lino, lana), macros de textura del fieltro. Coherente, no de stock
+  genérico. Optimizada (WebP/AVIF) con `alt` descriptivo. Hasta contar con
+  fotografía de producto real, las cards usan el motivo abstracto de círculos
+  como placeholder — no fotos de identidad.
 
 ---
 
